@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="540" viewBox="0 0 500 540">
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dfd3ff"/><stop offset=".5" stop-color="#aa8fea"/><stop offset="1" stop-color="#7156bb"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#e9deff"/><stop offset=".38" stop-color="#a481e6"/><stop offset="1" stop-color="#4a2d9c"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9284cd"/><stop offset=".6" stop-color="#241c49"/><stop offset="1" stop-color="#110e24"/></linearGradient>
+  </defs>
+  <g transform="translate(37 42) rotate(-14 170 215)">
+    <rect x="62" y="35" width="200" height="392" rx="34" fill="#241b48"/>
+    <rect x="67" y="39" width="190" height="383" rx="30" fill="url(#back)" stroke="#d9ccff" stroke-width="2"/>
+    <rect x="81" y="53" width="86" height="119" rx="21" fill="#b5a0e8" stroke="#e7dfff" stroke-width="2"/>
+    <circle cx="108" cy="82" r="19" fill="#514276"/><circle cx="108" cy="82" r="14" fill="url(#glass)"/><circle cx="104" cy="77" r="4" fill="#bdb1f2"/>
+    <circle cx="140" cy="123" r="19" fill="#514276"/><circle cx="140" cy="123" r="14" fill="url(#glass)"/><circle cx="136" cy="118" r="4" fill="#bdb1f2"/>
+    <circle cx="141" cy="80" r="7" fill="#f8f0ff"/><circle cx="107" cy="127" r="6" fill="#705f9b"/>
+    <path d="M83 240c55 43 95 31 165-4M74 260c68 50 121 30 174 4" fill="none" stroke="#f2eaff" opacity=".2" stroke-width="2"/>
+  </g>
+  <g transform="translate(180 75) rotate(12 125 220)">
+    <rect x="28" y="10" width="200" height="392" rx="34" fill="#211942" stroke="#b6a4e5" stroke-width="3"/>
+    <rect x="35" y="17" width="186" height="378" rx="28" fill="url(#screen)"/>
+    <path d="M35 231c35-43 65-50 99-19 29 26 55 30 87 8v147c0 15-13 28-28 28H63c-15 0-28-13-28-28Z" fill="#6547bc" opacity=".66"/>
+    <path d="M35 309c37-64 76-88 109-63 27 20 50 19 77-1v122c0 15-13 28-28 28H63c-15 0-28-13-28-28Z" fill="#382477" opacity=".58"/>
+    <path d="M39 121c34 28 69 27 99-9 22-28 45-30 78-9" fill="none" stroke="#fff" stroke-width="2" opacity=".44"/>
+    <rect x="100" y="24" width="55" height="13" rx="6.5" fill="#211942"/>
+    <path d="M93 379h68" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <circle cx="82" cy="175" r="48" fill="#f2eaff" opacity=".13"/>
+  </g>
+</svg>

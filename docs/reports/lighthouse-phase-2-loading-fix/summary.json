@@ -1,0 +1,50 @@
+{
+  "measured_at": "2026-12-06T16:56:08.436218+00:00",
+  "build_hash": "5f8eafcfafb01750c1667127b70e5a592aaa14e52b050c94e26c713b41aa341f",
+  "method": "Lighthouse mobile form factor, simulated throttling; production preview; backend off",
+  "note": "INP requires field or explicit interaction data; missing values are not treated as a pass.",
+  "results": [
+    {
+      "route": "home",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "C:\\Users\\11049869\\Desktop\\RAG-Store\\gadget-galli\\frontend\\node_modules\\lighthouse\\cli\\index.js",
+        "http://127.0.0.1:4173/",
+        "--output=json",
+        "--output=html",
+        "--output-path=C:\\Users\\11049869\\Desktop\\RAG-Store\\gadget-galli\\docs\\reports\\lighthouse-phase-2-loading-fix\\home-360",
+        "--only-categories=performance,accessibility,best-practices",
+        "--form-factor=mobile",
+        "--throttling-method=simulate",
+        "--screenEmulation.mobile=true",
+        "--screenEmulation.width=360",
+        "--screenEmulation.height=900",
+        "--screenEmulation.deviceScaleFactor=1",
+        "--chrome-flags=--headless=new --disable-gpu",
+        "--quiet"
+      ],
+      "width": 360,
+      "path": "/",
+      "lighthouse_version": "12.8.2",
+      "performance": 0.99,
+      "accessibility": 1,
+      "best_practices": 1,
+      "lcp_ms": 1971.17355,
+      "cls": 0,
+      "tbt_ms": 38.5,
+      "inp_ms": null,
+      "screen_emulation": {
+        "mobile": true,
+        "width": 360,
+        "height": 900,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "throttling_method": "simulate",
+      "runtime_error": null,
+      "lab_targets_pass": true
+    }
+  ],
+  "all_lab_targets_pass": true,
+  "all_inp_targets_verified": false
+}

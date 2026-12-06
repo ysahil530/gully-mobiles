@@ -1,0 +1,32 @@
+{
+  "frontend_source_count": 19,
+  "frontend_sources": [
+    "frontend\\src\\App.tsx",
+    "frontend\\src\\main.tsx",
+    "frontend\\src\\styles.css",
+    "frontend\\src\\components\\CartContext.tsx",
+    "frontend\\src\\components\\CartDrawer.tsx",
+    "frontend\\src\\components\\Header.tsx",
+    "frontend\\src\\components\\Icon.tsx",
+    "frontend\\src\\components\\ProductCard.tsx",
+    "frontend\\src\\hooks\\useUI.ts",
+    "frontend\\src\\lib\\data.ts",
+    "frontend\\src\\lib\\delivery.ts",
+    "frontend\\src\\lib\\env.ts",
+    "frontend\\src\\lib\\format.ts",
+    "frontend\\src\\lib\\motion.ts",
+    "frontend\\src\\lib\\schemas.ts",
+    "frontend\\src\\lib\\search.ts",
+    "frontend\\src\\pages\\Home.tsx",
+    "frontend\\src\\pages\\Listing.tsx",
+    "frontend\\src\\pages\\Product.tsx"
+  ],
+  "backend_app_source_count": 4,
+  "backend_sources": [
+    "backend\\app\\config.py",
+    "backend\\app\\data.py",
+    "backend\\app\\main.py",
+    "backend\\app\\schemas.py"
+  ],
+  "command": "Python pathlib enumeration excluding tests; git diff --name-only -- backend data; git check-ignore backend/.env"
+}

@@ -2,18 +2,21 @@
 > gadget-galli-frontend@0.1.0 test:coverage
 > jest --coverage --runInBand --json --outputFile=../docs/reports/jest-results.json
 
-------------|---------|----------|---------|---------|-------------------
-File        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
-------------|---------|----------|---------|---------|-------------------
-All files   |     100 |      100 |     100 |     100 |                   
- data.ts    |     100 |      100 |     100 |     100 |                   
- format.ts  |     100 |      100 |     100 |     100 |                   
- schemas.ts |     100 |      100 |     100 |     100 |                   
-------------|---------|----------|---------|---------|-------------------
+-------------|---------|----------|---------|---------|-------------------
+File         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------|---------|----------|---------|---------|-------------------
+All files    |     100 |    96.77 |   95.65 |     100 |                   
+ data.ts     |     100 |      100 |     100 |     100 |                   
+ delivery.ts |     100 |      100 |     100 |     100 |                   
+ format.ts   |     100 |      100 |     100 |     100 |                   
+ motion.ts   |     100 |       90 |      80 |     100 | 18                
+ schemas.ts  |     100 |      100 |     100 |     100 |                   
+ search.ts   |     100 |    96.49 |     100 |     100 | 62,64             
+-------------|---------|----------|---------|---------|-------------------
 
-Test Suites: 4 passed, 4 total
-Tests:       17 passed, 17 total
+Test Suites: 8 passed, 8 total
+Tests:       51 passed, 51 total
 Snapshots:   0 total
-Time:        2.698 s
+Time:        20.439 s
 Ran all test suites.
 Test results written to: ..\docs\reports\jest-results.json

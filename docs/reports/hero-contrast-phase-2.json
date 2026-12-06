@@ -1,0 +1,258 @@
+{
+  "method": "WCAG relative luminance, all hero text colours vs every opaque gradient stop; shared CSS colours",
+  "results": [
+    {
+      "foreground": "#ffffff",
+      "background": "#55408d",
+      "ratio": 8.385795194619403,
+      "pass": true
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#38265e",
+      "ratio": 13.067614312344837,
+      "pass": true
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#211735",
+      "ratio": 16.95416940498406,
+      "pass": true
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#24183e",
+      "ratio": 16.467652726439397,
+      "pass": true
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#342452",
+      "ratio": 13.813947992422738,
+      "pass": true
+    },
+    {
+      "foreground": "#f3f1ff",
+      "background": "#55408d",
+      "ratio": 7.522080673908863,
+      "pass": true
+    },
+    {
+      "foreground": "#f3f1ff",
+      "background": "#38265e",
+      "ratio": 11.721684919762126,
+      "pass": true
+    },
+    {
+      "foreground": "#f3f1ff",
+      "background": "#211735",
+      "ratio": 15.207935212302264,
+      "pass": true
+    },
+    {
+      "foreground": "#f3f1ff",
+      "background": "#24183e",
+      "ratio": 14.771528452981062,
+      "pass": true
+    },
+    {
+      "foreground": "#f3f1ff",
+      "background": "#342452",
+      "ratio": 12.391148222992257,
+      "pass": true
+    },
+    {
+      "foreground": "#e2f88c",
+      "background": "#55408d",
+      "ratio": 7.203558122352577,
+      "pass": true
+    },
+    {
+      "foreground": "#e2f88c",
+      "background": "#38265e",
+      "ratio": 11.225330101057253,
+      "pass": true
+    },
+    {
+      "foreground": "#e2f88c",
+      "background": "#211735",
+      "ratio": 14.5639551039092,
+      "pass": true
+    },
+    {
+      "foreground": "#e2f88c",
+      "background": "#24183e",
+      "ratio": 14.146027991446553,
+      "pass": true
+    },
+    {
+      "foreground": "#e2f88c",
+      "background": "#342452",
+      "ratio": 11.866444976669769,
+      "pass": true
+    },
+    {
+      "foreground": "#d9f782",
+      "background": "#55408d",
+      "ratio": 7.018906431951739,
+      "pass": true
+    },
+    {
+      "foreground": "#d9f782",
+      "background": "#38265e",
+      "ratio": 10.937586718792335,
+      "pass": true
+    },
+    {
+      "foreground": "#d9f782",
+      "background": "#211735",
+      "ratio": 14.190631409815026,
+      "pass": true
+    },
+    {
+      "foreground": "#d9f782",
+      "background": "#24183e",
+      "ratio": 13.783417190407425,
+      "pass": true
+    },
+    {
+      "foreground": "#d9f782",
+      "background": "#342452",
+      "ratio": 11.562267640029496,
+      "pass": true
+    },
+    {
+      "foreground": "#eeeaf8",
+      "background": "#55408d",
+      "ratio": 7.091994057866812,
+      "pass": true
+    },
+    {
+      "foreground": "#eeeaf8",
+      "background": "#38265e",
+      "ratio": 11.051479424766832,
+      "pass": true
+    },
+    {
+      "foreground": "#eeeaf8",
+      "background": "#211735",
+      "ratio": 14.338397955791171,
+      "pass": true
+    },
+    {
+      "foreground": "#eeeaf8",
+      "background": "#24183e",
+      "ratio": 13.926943429033145,
+      "pass": true
+    },
+    {
+      "foreground": "#eeeaf8",
+      "background": "#342452",
+      "ratio": 11.68266512647518,
+      "pass": true
+    },
+    {
+      "foreground": "#e6def4",
+      "background": "#55408d",
+      "ratio": 6.43687250136102,
+      "pass": true
+    },
+    {
+      "foreground": "#e6def4",
+      "background": "#38265e",
+      "ratio": 10.030601186097988,
+      "pass": true
+    },
+    {
+      "foreground": "#e6def4",
+      "background": "#211735",
+      "ratio": 13.013891264167857,
+      "pass": true
+    },
+    {
+      "foreground": "#e6def4",
+      "background": "#24183e",
+      "ratio": 12.640444768409527,
+      "pass": true
+    },
+    {
+      "foreground": "#e6def4",
+      "background": "#342452",
+      "ratio": 10.603481232729159,
+      "pass": true
+    },
+    {
+      "foreground": "#e5ddf6",
+      "background": "#55408d",
+      "ratio": 6.391152926238567,
+      "pass": true
+    },
+    {
+      "foreground": "#e5ddf6",
+      "background": "#38265e",
+      "ratio": 9.959356210474466,
+      "pass": true
+    },
+    {
+      "foreground": "#e5ddf6",
+      "background": "#211735",
+      "ratio": 12.92145668834524,
+      "pass": true
+    },
+    {
+      "foreground": "#e5ddf6",
+      "background": "#24183e",
+      "ratio": 12.55066269426586,
+      "pass": true
+    },
+    {
+      "foreground": "#e5ddf6",
+      "background": "#342452",
+      "ratio": 10.528167226326703,
+      "pass": true
+    },
+    {
+      "foreground": "#e7e0f6",
+      "background": "#55408d",
+      "ratio": 6.545237281438555,
+      "pass": true
+    },
+    {
+      "foreground": "#e7e0f6",
+      "background": "#38265e",
+      "ratio": 10.199466406179189,
+      "pass": true
+    },
+    {
+      "foreground": "#e7e0f6",
+      "background": "#211735",
+      "ratio": 13.23298018732057,
+      "pass": true
+    },
+    {
+      "foreground": "#e7e0f6",
+      "background": "#24183e",
+      "ratio": 12.853246717977628,
+      "pass": true
+    },
+    {
+      "foreground": "#e7e0f6",
+      "background": "#342452",
+      "ratio": 10.781990891200413,
+      "pass": true
+    },
+    {
+      "foreground": "#1b1b24",
+      "background": "#f4f6c5",
+      "ratio": 15.327470601766244,
+      "pass": true
+    },
+    {
+      "foreground": "#25233a",
+      "background": "#e2f88c",
+      "ratio": 13.070388043384321,
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

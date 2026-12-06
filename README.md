@@ -1,7 +1,8 @@
 # Gadget Galli
 
 A small fictional Indian gadget store, built one reviewable phase at a time.
-**Phase 1 is implemented; later phases are not started.**
+**Phase 1 is approved. Phase 2 storefront is implemented for review.
+Phase 3 and later have not started.**
 
 ## Run on Windows (PowerShell)
 
@@ -13,8 +14,11 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite. The Phase 1 catalogue review works with
-the backend **off**; it is not yet the finished storefront.
+Open the local address printed by Vite. Browse `/`, `/shop`,
+`/shop?category=phones`, `/search?q=sasta%20phone` and
+`/product/aarvya-roshni`. The storefront, search, cart and mock delivery work
+with the backend **off**. Ask AI opens an explicitly labeled future-feature
+preview; no assistant request is sent.
 
 In another terminal, optionally:
 
@@ -60,13 +64,35 @@ do not need that agent approval mechanism.
 
 Individual commands and coverage scope: `docs/testing.md`.
 
+## Measure the production storefront
+
+From `frontend/`, in the first terminal:
+
+```powershell
+npm run build:analyze
+node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173 --strictPort
+```
+
+From the project root, in another terminal, with the backend off:
+
+```powershell
+python scripts/lighthouse.py
+node scripts/measure-browser.mjs
+python scripts/performance.py
+```
+
+These save Lighthouse JSON/HTML, real scripted Event Timing data, actual
+initial home JavaScript sizes and a combined budget assertion. Run them
+sequentially, without other browser tests competing for CPU. INP evidence
+here is **a lab sample, not field/CrUX INP**. See `docs/performance.md`.
+
 ## Small layout
 
 ```text
 data/                          Single-source product and knowledge JSON
-frontend/src/                  React review surface, schemas and data boundary
+frontend/src/                  Lazy pages, cart context, hooks, schemas and JSON search
 frontend/public/products/      Original SVGs
-frontend/tests/                Jest setup/mocks and Playwright smoke test
+frontend/tests/                Jest setup/mocks and responsive Playwright flows
 backend/app/                   config.py, schemas.py, data.py, main.py
 backend/tests/                 Offline tests
 backend/openapi.json           Generated health-only API contract
@@ -81,8 +107,8 @@ LangChain, LlamaIndex, UI component library or animation library.
 
 ## Phase gates
 
-1. **Setup and data — awaiting review.**
-2. Storefront, responsive interactions and production Lighthouse targets.
+1. **Setup and data — approved.**
+2. **Storefront — implemented; awaiting review of evidence and limitations.**
 3. Direct chunking, Gemini embeddings, Chroma, BM25 and rank fusion.
 4. Tools, agent loop, budgets, grounding and safety.
 5. POST-SSE and lazy generative assistant UI.
@@ -90,5 +116,5 @@ LangChain, LlamaIndex, UI component library or animation library.
 7. Voice input only if requested.
 
 No performance score, retrieval metric, latency or token usage is claimed
-without a corresponding recorded command. Phase 1 does not include Lighthouse,
-live Gemini evaluation, deployment or a manual screen-reader pass.
+without a corresponding recorded command. Live Gemini evaluation, deployment,
+full CI and manual screen-reader verification remain future work.

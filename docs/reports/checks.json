@@ -1,6 +1,6 @@
 {
-  "measured_at": "2026-12-06T21:41:48.917611+05:30",
-  "phase": 1,
+  "measured_at": "2026-12-06T23:04:41.836028+05:30",
+  "phase": 2,
   "checks": [
     {
       "check": "frontend-lint",

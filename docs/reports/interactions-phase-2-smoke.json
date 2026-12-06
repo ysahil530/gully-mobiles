@@ -1,0 +1,352 @@
+{
+  "measured_at": "2026-12-06T17:16:09.329Z",
+  "build_hash": "3387cc160f628d9d7f43955cc707b031801b46bf93e049e2740bd7c8cc1d7feb",
+  "browser": "159.0.8154.6",
+  "method": "Scripted real trusted input; Chromium Event Timing; 4x CPU; 1.6Mbps/150ms network; backend requests blocked",
+  "limitations": "Not field/CrUX INP. Fewer than 50 scripted interactions per route. Upper bound = max(16, worst measured duration + 8ms quantization margin). Event Timing omits later events below 16ms; first-input is separately observed.",
+  "scope": "home-360 smoke diagnostic",
+  "results": [
+    {
+      "route": "home",
+      "path": "/",
+      "width": 360,
+      "supported": true,
+      "entries": [
+        {
+          "name": "pointerdown",
+          "interactionId": 1482,
+          "startTime": 3525.100000023842,
+          "duration": 40,
+          "processingStart": 3534.5,
+          "processingEnd": 3535.8000000715256
+        },
+        {
+          "name": "pointerup",
+          "interactionId": 1482,
+          "startTime": 3525.100000023842,
+          "duration": 40,
+          "processingStart": 3537.5,
+          "processingEnd": 3538.100000023842
+        },
+        {
+          "name": "click",
+          "interactionId": 1482,
+          "startTime": 3525.100000023842,
+          "duration": 40,
+          "processingStart": 3539.399999976158,
+          "processingEnd": 3553.5
+        },
+        {
+          "name": "pointerdown",
+          "interactionId": 1482,
+          "startTime": 3525.100000023842,
+          "duration": 40,
+          "processingStart": 3534.5,
+          "processingEnd": 3535.8000000715256
+        },
+        {
+          "name": "pointerdown",
+          "interactionId": 1489,
+          "startTime": 3819.600000023842,
+          "duration": 160,
+          "processingStart": 3826.600000023842,
+          "processingEnd": 3830.7000000476837
+        },
+        {
+          "name": "pointerup",
+          "interactionId": 1489,
+          "startTime": 3819.600000023842,
+          "duration": 160,
+          "processingStart": 3834.399999976158,
+          "processingEnd": 3835
+        },
+        {
+          "name": "click",
+          "interactionId": 1489,
+          "startTime": 3819.600000023842,
+          "duration": 160,
+          "processingStart": 3835.7000000476837,
+          "processingEnd": 3936.899999976158
+        },
+        {
+          "name": "pointerdown",
+          "interactionId": 1496,
+          "startTime": 4320.800000071526,
+          "duration": 72,
+          "processingStart": 4324.200000047684,
+          "processingEnd": 4325.5
+        },
+        {
+          "name": "pointerup",
+          "interactionId": 1496,
+          "startTime": 4320.800000071526,
+          "duration": 72,
+          "processingStart": 4326.100000023842,
+          "processingEnd": 4326.100000023842
+        },
+        {
+          "name": "click",
+          "interactionId": 1496,
+          "startTime": 4320.800000071526,
+          "duration": 72,
+          "processingStart": 4326.800000071526,
+          "processingEnd": 4363.600000023842
+        },
+        {
+          "name": "keydown",
+          "interactionId": 1503,
+          "startTime": 4552.600000023842,
+          "duration": 64,
+          "processingStart": 4554.600000023842,
+          "processingEnd": 4598.100000023842
+        },
+        {
+          "name": "keydown",
+          "interactionId": 1510,
+          "startTime": 4786.700000047684,
+          "duration": 40,
+          "processingStart": 4791.300000071526,
+          "processingEnd": 4792.600000023842
+        },
+        {
+          "name": "keypress",
+          "interactionId": 1510,
+          "startTime": 4786.700000047684,
+          "duration": 40,
+          "processingStart": 4792.600000023842,
+          "processingEnd": 4807.899999976158
+        },
+        {
+          "name": "keydown",
+          "interactionId": 1517,
+          "startTime": 4862.100000023842,
+          "duration": 32,
+          "processingStart": 4863.600000023842,
+          "processingEnd": 4863.899999976158
+        },
+        {
+          "name": "keypress",
+          "interactionId": 1517,
+          "startTime": 4862.100000023842,
+          "duration": 32,
+          "processingStart": 4863.899999976158,
+          "processingEnd": 4867.800000071526
+        },
+        {
+          "name": "keyup",
+          "interactionId": 1517,
+          "startTime": 4924.899999976158,
+          "duration": 40,
+          "processingStart": 4925.800000071526,
+          "processingEnd": 4926.100000023842
+        },
+        {
+          "name": "keydown",
+          "interactionId": 1524,
+          "startTime": 4926.800000071526,
+          "duration": 40,
+          "processingStart": 4927,
+          "processingEnd": 4927.399999976158
+        },
+        {
+          "name": "keypress",
+          "interactionId": 1524,
+          "startTime": 4926.800000071526,
+          "duration": 40,
+          "processingStart": 4927.399999976158,
+          "processingEnd": 4931.399999976158
+        },
+        {
+          "name": "keyup",
+          "interactionId": 1524,
+          "startTime": 4982.5,
+          "duration": 48,
+          "processingStart": 4983.200000047684,
+          "processingEnd": 4983.600000023842
+        },
+        {
+          "name": "keydown",
+          "interactionId": 1531,
+          "startTime": 4984.100000023842,
+          "duration": 40,
+          "processingStart": 4984.300000071526,
+          "processingEnd": 4984.5
+        },
+        {
+          "name": "keypress",
+          "interactionId": 1531,
+          "startTime": 4984.100000023842,
+          "duration": 40,
+          "processingStart": 4984.5,
+          "processingEnd": 4990.5
+        },
+        {
+          "name": "keyup",
+          "interactionId": 1531,
+          "startTime": 5048.399999976158,
+          "duration": 24,
+          "processingStart": 5049.200000047684,
+          "processingEnd": 5049.700000047684
+        },
+        {
+          "name": "keydown",
+          "interactionId": 1538,
+          "startTime": 5050.200000047684,
+          "duration": 24,
+          "processingStart": 5050.5,
+          "processingEnd": 5050.899999976158
+        },
+        {
+          "name": "keypress",
+          "interactionId": 1538,
+          "startTime": 5050.200000047684,
+          "duration": 24,
+          "processingStart": 5050.899999976158,
+          "processingEnd": 5055.899999976158
+        },
+        {
+          "name": "keyup",
+          "interactionId": 1538,
+          "startTime": 5114.5,
+          "duration": 48,
+          "processingStart": 5117.200000047684,
+          "processingEnd": 5118.399999976158
+        },
+        {
+          "name": "keydown",
+          "interactionId": 1545,
+          "startTime": 5119.300000071526,
+          "duration": 48,
+          "processingStart": 5119.899999976158,
+          "processingEnd": 5120.100000023842
+        },
+        {
+          "name": "keypress",
+          "interactionId": 1545,
+          "startTime": 5119.300000071526,
+          "duration": 48,
+          "processingStart": 5120.100000023842,
+          "processingEnd": 5130
+        },
+        {
+          "name": "keyup",
+          "interactionId": 1545,
+          "startTime": 5188.5,
+          "duration": 40,
+          "processingStart": 5191,
+          "processingEnd": 5192
+        },
+        {
+          "name": "keydown",
+          "interactionId": 1552,
+          "startTime": 5192.800000071526,
+          "duration": 40,
+          "processingStart": 5193.399999976158,
+          "processingEnd": 5194.399999976158
+        },
+        {
+          "name": "keypress",
+          "interactionId": 1552,
+          "startTime": 5192.800000071526,
+          "duration": 40,
+          "processingStart": 5194.399999976158,
+          "processingEnd": 5204.300000071526
+        },
+        {
+          "name": "keydown",
+          "interactionId": 1559,
+          "startTime": 5269.600000023842,
+          "duration": 64,
+          "processingStart": 5275.5,
+          "processingEnd": 5276.600000023842
+        },
+        {
+          "name": "keypress",
+          "interactionId": 1559,
+          "startTime": 5269.600000023842,
+          "duration": 64,
+          "processingStart": 5276.700000047684,
+          "processingEnd": 5298.800000071526
+        },
+        {
+          "name": "keyup",
+          "interactionId": 1559,
+          "startTime": 5353.700000047684,
+          "duration": 64,
+          "processingStart": 5356.300000071526,
+          "processingEnd": 5357.300000071526
+        },
+        {
+          "name": "keydown",
+          "interactionId": 1566,
+          "startTime": 5357.899999976158,
+          "duration": 56,
+          "processingStart": 5359.600000023842,
+          "processingEnd": 5360.200000047684
+        },
+        {
+          "name": "keypress",
+          "interactionId": 1566,
+          "startTime": 5357.899999976158,
+          "duration": 56,
+          "processingStart": 5360.200000047684,
+          "processingEnd": 5383.899999976158
+        },
+        {
+          "name": "keyup",
+          "interactionId": 1566,
+          "startTime": 5437.100000023842,
+          "duration": 40,
+          "processingStart": 5437.700000047684,
+          "processingEnd": 5437.899999976158
+        },
+        {
+          "name": "keydown",
+          "interactionId": 1573,
+          "startTime": 5438.600000023842,
+          "duration": 40,
+          "processingStart": 5439.899999976158,
+          "processingEnd": 5441
+        },
+        {
+          "name": "keypress",
+          "interactionId": 1573,
+          "startTime": 5438.600000023842,
+          "duration": 40,
+          "processingStart": 5441,
+          "processingEnd": 5453.700000047684
+        },
+        {
+          "name": "keyup",
+          "interactionId": 1573,
+          "startTime": 5510.600000023842,
+          "duration": 72,
+          "processingStart": 5511.5,
+          "processingEnd": 5511.899999976158
+        },
+        {
+          "name": "keydown",
+          "interactionId": 1580,
+          "startTime": 5512.5,
+          "duration": 64,
+          "processingStart": 5512.800000071526,
+          "processingEnd": 5513.200000047684
+        },
+        {
+          "name": "keypress",
+          "interactionId": 1580,
+          "startTime": 5512.5,
+          "duration": 64,
+          "processingStart": 5513.200000047684,
+          "processingEnd": 5536.600000023842
+        }
+      ],
+      "trustedInputs": 15,
+      "observed_interaction_ids": 15,
+      "worst_observed_duration_ms": 160,
+      "sampled_inp_upper_bound_ms": 168,
+      "pass": true
+    }
+  ],
+  "all_sampled_targets_pass": true
+}

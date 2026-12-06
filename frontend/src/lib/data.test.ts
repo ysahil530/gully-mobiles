@@ -1,7 +1,10 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { products, knowledge } from './data';
-import { productSchema, productsSchema, knowledgeSchema } from './schemas';
+import knowledgeData from '../../../data/knowledge.json';
+import { products } from './data';
+import { productSchema, productsSchema, knowledgeSchema, knowledgeEntriesSchema } from './schemas';
+
+const knowledge = knowledgeEntriesSchema.parse(knowledgeData);
 
 describe('shared catalogue contract', () => {
   it('contains the exact category mix and original SVG assets', () => {

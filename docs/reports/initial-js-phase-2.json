@@ -1,0 +1,25 @@
+{
+  "route": "/",
+  "build_hash": "11b2be728026d37bbe59d0072405d571faf90c81b75c7b4cb3a82831840ff109",
+  "method": "Actual home script responses before any interaction; gzip level 6",
+  "assets": [
+    {
+      "path": "/assets/Home-4PwJBlvL.js",
+      "bytes": 6130,
+      "gzip_bytes": 1849
+    },
+    {
+      "path": "/assets/ProductCard-DVB5LReQ.js",
+      "bytes": 1629,
+      "gzip_bytes": 720
+    },
+    {
+      "path": "/assets/index-BdzMhJnl.js",
+      "bytes": 302080,
+      "gzip_bytes": 92611
+    }
+  ],
+  "initial_gzip_bytes": 95180,
+  "budget_bytes": 120000,
+  "pass": true
+}
