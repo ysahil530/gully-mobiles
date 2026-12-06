@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-labelledby="title">
+  <title id="title">Drishyaq Sthir Tripod: original fictional device illustration</title>
+  <defs>
+    <linearGradient id="device" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#94a3b8"/><stop offset="1" stop-color="#334155"/></linearGradient>
+    <radialGradient id="backdrop"><stop stop-color="#94a3b8" stop-opacity=".3"/><stop offset="1" stop-color="#f4f4fa"/></radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="28" fill="#f4f4fa"/>
+  <circle cx="203" cy="196" r="171" fill="url(#backdrop)"/>
+  <ellipse cx="200" cy="352" rx="106" ry="13" fill="#182237" opacity=".08"/>
+
+        <g stroke-linecap="round">
+          <path d="M200 181 L114 330 M200 181 L286 330 M200 181 V340" stroke="#182237" stroke-width="14"/>
+          <path d="M200 185 L139 285 M200 185 L261 285 M200 190 V291" stroke="url(#device)" stroke-width="8"/>
+          <rect x="182" y="92" width="36" height="100" rx="10" fill="#334155"/>
+          <rect x="153" y="78" width="94" height="30" rx="8" fill="url(#device)" stroke="#182237" stroke-width="4"/>
+          <path d="M209 122 L265 139" stroke="#334155" stroke-width="9"/>
+          <circle cx="200" cy="152" r="6" fill="#94a3b8"/>
+          <path d="M123 304 H140 M260 304 H277" stroke="#94a3b8" stroke-width="3"/>
+        </g>
+</svg>

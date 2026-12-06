@@ -1,0 +1,12 @@
+{
+  "name": "gadget-galli-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "test": "npm --prefix frontend test -- --runInBand",
+    "test:coverage": "npm --prefix frontend run test:coverage -- --runInBand"
+  }
+}

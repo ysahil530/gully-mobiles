@@ -1,0 +1,7 @@
+Environment check — 2026-12-06 (Asia/Calcutta)
+Node: v22.14.0
+npm: 10.9.2
+Python: Python 3.13.15
+Git: git version 2.41.0.windows.2
+uv: uv 0.13.13 (f213d1e48 2026-12-04 x86_64-pc-windows-msvc)
+OS: Microsoft Windows NT 10.0.26200.0

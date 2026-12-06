@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-labelledby="title">
+  <title id="title">Taarq Bijli Charger: original fictional device illustration</title>
+  <defs>
+    <linearGradient id="device" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1f5f9"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+    <radialGradient id="backdrop"><stop stop-color="#f1f5f9" stop-opacity=".3"/><stop offset="1" stop-color="#f4f4fa"/></radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="28" fill="#f4f4fa"/>
+  <circle cx="203" cy="196" r="171" fill="url(#backdrop)"/>
+  <ellipse cx="200" cy="352" rx="106" ry="13" fill="#182237" opacity=".08"/>
+
+        <g transform="rotate(-12 200 205)">
+          <path d="M162 91 V139 M211 91 V139" stroke="#94a3b8" stroke-width="17" stroke-linecap="round"/>
+          <rect x="116" y="132" width="167" height="169" rx="28" fill="#182237"/>
+          <rect x="119" y="132" width="160" height="163" rx="25" fill="url(#device)"/>
+          <path d="M125 243 H274" stroke="#fff" opacity=".3" stroke-width="2"/>
+          <rect x="148" y="258" width="29" height="12" rx="6" fill="#182237"/>
+          <rect x="220" y="258" width="29" height="12" rx="6" fill="#182237"/>
+          <path d="M206 169 L188 194 H201 L189 218 L213 189 H201Z" fill="#fff" opacity=".7"/>
+        </g>
+</svg>

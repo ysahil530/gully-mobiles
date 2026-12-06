@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "composite": false,
+    "verbatimModuleSyntax": false,
+    "types": ["node", "jest", "vite/client"]
+  },
+  "include": ["src", "tests", "jest.config.ts"],
+  "exclude": []
+}

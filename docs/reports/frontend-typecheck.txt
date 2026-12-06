@@ -1,0 +1,4 @@
+
+> gadget-galli-frontend@0.1.0 typecheck
+> tsc -b && tsc --project tsconfig.test.json --noEmit
+

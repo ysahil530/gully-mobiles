@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-labelledby="title">
+  <title id="title">Taarq Raahi A1: original fictional device illustration</title>
+  <defs>
+    <linearGradient id="device" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#94a3b8"/><stop offset="1" stop-color="#334155"/></linearGradient>
+    <radialGradient id="backdrop"><stop stop-color="#94a3b8" stop-opacity=".3"/><stop offset="1" stop-color="#f4f4fa"/></radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="28" fill="#f4f4fa"/>
+  <circle cx="203" cy="196" r="171" fill="url(#backdrop)"/>
+  <ellipse cx="200" cy="352" rx="106" ry="13" fill="#182237" opacity=".08"/>
+
+        <g transform="rotate(-7 200 205)">
+          <rect x="93" y="123" width="214" height="158" rx="24" fill="#182237"/>
+          <rect x="99" y="132" width="202" height="143" rx="19" fill="url(#device)"/>
+          <rect x="111" y="113" width="51" height="17" rx="5" fill="#475569"/>
+          <rect x="113" y="145" width="54" height="31" rx="6" fill="#182237"/>
+          <circle cx="244" cy="206" r="48" fill="#182237" stroke="#64748b" stroke-width="5"/>
+          <circle cx="244" cy="206" r="37" fill="#334155" stroke="#0f172a" stroke-width="4"/>
+          <circle cx="244" cy="206" r="26" fill="#0f172a"/>
+          <circle cx="234" cy="194" r="14" fill="#94a3b8" opacity=".45"/>
+          <circle cx="257" cy="216" r="7" fill="#c4b5fd" opacity=".5"/>
+          <path d="M103 242 H148" stroke="#fff" opacity=".25" stroke-width="3"/>
+        </g>
+</svg>

@@ -1,0 +1,19 @@
+
+> gadget-galli-frontend@0.1.0 test:coverage
+> jest --coverage --runInBand --json --outputFile=../docs/reports/jest-results.json
+
+------------|---------|----------|---------|---------|-------------------
+File        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------|---------|----------|---------|---------|-------------------
+All files   |     100 |      100 |     100 |     100 |                   
+ data.ts    |     100 |      100 |     100 |     100 |                   
+ format.ts  |     100 |      100 |     100 |     100 |                   
+ schemas.ts |     100 |      100 |     100 |     100 |                   
+------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 4 passed, 4 total
+Tests:       17 passed, 17 total
+Snapshots:   0 total
+Time:        2.698 s
+Ran all test suites.
+Test results written to: ..\docs\reports\jest-results.json

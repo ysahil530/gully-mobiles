@@ -1,0 +1,63 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Gadget Galli API",
+    "description": "Fictional shopping demo. Phase 1 exposes only health; chat arrives in Phase 5.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "phase": {
+            "type": "integer",
+            "const": 1,
+            "title": "Phase"
+          },
+          "products": {
+            "type": "integer",
+            "title": "Products"
+          },
+          "knowledge_entries": {
+            "type": "integer",
+            "title": "Knowledge Entries"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "phase",
+          "products",
+          "knowledge_entries"
+        ],
+        "title": "HealthResponse"
+      }
+    }
+  }
+}

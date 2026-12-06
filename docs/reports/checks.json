@@ -1,0 +1,102 @@
+{
+  "measured_at": "2026-12-06T21:41:48.917611+05:30",
+  "phase": 1,
+  "checks": [
+    {
+      "check": "frontend-lint",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "frontend-typecheck",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "jest",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "test:coverage",
+        "--",
+        "--json",
+        "--outputFile=../docs/reports/jest-results.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "frontend-build",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "build"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "backend-lint",
+      "command": [
+        "C:\\Users\\11049869\\Desktop\\RAG-Store\\gadget-galli\\backend\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "app",
+        "tests"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "backend-format",
+      "command": [
+        "C:\\Users\\11049869\\Desktop\\RAG-Store\\gadget-galli\\backend\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "app",
+        "tests"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "backend-typecheck",
+      "command": [
+        "C:\\Users\\11049869\\Desktop\\RAG-Store\\gadget-galli\\backend\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "app",
+        "tests"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "pytest",
+      "command": [
+        "C:\\Users\\11049869\\Desktop\\RAG-Store\\gadget-galli\\backend\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "playwright",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "exec",
+        "--",
+        "playwright",
+        "test"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "all_passed": true
+}

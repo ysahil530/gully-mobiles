@@ -1,0 +1,194 @@
+[
+  {
+    "id": "ph-01", "slug": "aarvya-udaan-mini", "brand": "Aarvya", "name": "Udaan Mini",
+    "category": "phones", "price_inr": 8499, "mrp_inr": 9999, "rating": 3.9, "stock": 42,
+    "emi_available": false, "no_cost_emi_months": [], "exchange_bonus_inr": 0,
+    "highlights": ["Comfortable everyday phone", "5000 mAh battery", "Expandable storage"],
+    "specs": {"display": "6.5-inch HD+ LCD, 60 Hz", "chipset": "Taarq S1", "ram_gb": 4, "storage_gb": 64, "battery_mah": 5000, "charging_w": 18, "main_camera": "13 MP wide", "front_camera": "5 MP", "os": "GalliOS 1"},
+    "colors": ["Monsoon Blue", "Charcoal"], "image": "/products/aarvya-udaan-mini.svg"
+  },
+  {
+    "id": "ph-02", "slug": "nivaanq-saathi", "brand": "Nivaanq", "name": "Saathi",
+    "category": "phones", "price_inr": 10999, "mrp_inr": 12999, "rating": 4.0, "stock": 31,
+    "emi_available": true, "no_cost_emi_months": [], "exchange_bonus_inr": 500,
+    "highlights": ["Smooth 90 Hz scrolling", "Large 6000 mAh battery", "Side fingerprint reader"],
+    "specs": {"display": "6.6-inch FHD+ LCD, 90 Hz", "chipset": "Taarq S2", "ram_gb": 4, "storage_gb": 128, "battery_mah": 6000, "charging_w": 18, "main_camera": "50 MP wide", "front_camera": "8 MP", "os": "GalliOS 1"},
+    "colors": ["Neem Green", "Charcoal"], "image": "/products/nivaanq-saathi.svg"
+  },
+  {
+    "id": "ph-03", "slug": "aarvya-udaan", "brand": "Aarvya", "name": "Udaan",
+    "category": "phones", "price_inr": 13999, "mrp_inr": 15999, "rating": 4.1, "stock": 28,
+    "emi_available": true, "no_cost_emi_months": [3], "exchange_bonus_inr": 1000,
+    "highlights": ["AMOLED colours", "33 W charging", "Balanced everyday performance"],
+    "specs": {"display": "6.4-inch FHD+ AMOLED, 90 Hz", "chipset": "Taarq S3", "ram_gb": 6, "storage_gb": 128, "battery_mah": 5000, "charging_w": 33, "main_camera": "50 MP wide + 8 MP ultrawide", "front_camera": "16 MP", "os": "GalliOS 1"},
+    "colors": ["Jamun Purple", "Cloud White"], "image": "/products/aarvya-udaan.svg"
+  },
+  {
+    "id": "ph-04", "slug": "taarq-tejas", "brand": "Taarq", "name": "Tejas",
+    "category": "phones", "price_inr": 15999, "mrp_inr": 18999, "rating": 4.2, "stock": 19,
+    "emi_available": true, "no_cost_emi_months": [3], "exchange_bonus_inr": 1000,
+    "highlights": ["120 Hz LCD", "6000 mAh battery", "Stereo speakers"],
+    "specs": {"display": "6.7-inch FHD+ LCD, 120 Hz", "chipset": "Taarq T4", "ram_gb": 6, "storage_gb": 128, "battery_mah": 6000, "charging_w": 33, "main_camera": "50 MP wide + 2 MP depth", "front_camera": "16 MP", "os": "GalliOS 2"},
+    "colors": ["Marigold", "Charcoal"], "image": "/products/taarq-tejas.svg"
+  },
+  {
+    "id": "ph-05", "slug": "nivaanq-nazar", "brand": "Nivaanq", "name": "Nazar",
+    "category": "phones", "price_inr": 19999, "mrp_inr": 22999, "rating": 4.3, "stock": 24,
+    "emi_available": true, "no_cost_emi_months": [3, 6], "exchange_bonus_inr": 1500,
+    "highlights": ["Optically stabilised main camera", "AMOLED display", "45 W charging"],
+    "specs": {"display": "6.5-inch FHD+ AMOLED, 120 Hz", "chipset": "Taarq T5", "ram_gb": 8, "storage_gb": 128, "battery_mah": 5000, "charging_w": 45, "main_camera": "50 MP OIS wide + 8 MP ultrawide", "front_camera": "16 MP", "os": "GalliOS 2"},
+    "colors": ["Neem Green", "Cloud White"], "image": "/products/nivaanq-nazar.svg"
+  },
+  {
+    "id": "ph-06", "slug": "aarvya-roshni", "brand": "Aarvya", "name": "Roshni",
+    "category": "phones", "price_inr": 23999, "mrp_inr": 26999, "rating": 4.5, "stock": 17,
+    "emi_available": true, "no_cost_emi_months": [3, 6], "exchange_bonus_inr": 2000,
+    "highlights": ["50 MP OIS main camera", "32 MP selfie camera", "Slim everyday design"],
+    "specs": {"display": "6.6-inch FHD+ AMOLED, 120 Hz", "chipset": "Taarq T6", "ram_gb": 8, "storage_gb": 256, "battery_mah": 5000, "charging_w": 45, "main_camera": "50 MP OIS wide + 12 MP ultrawide", "front_camera": "32 MP", "os": "GalliOS 2"},
+    "colors": ["Jamun Purple", "Monsoon Blue"], "image": "/products/aarvya-roshni.svg"
+  },
+  {
+    "id": "ph-07", "slug": "taarq-tejas-plus", "brand": "Taarq", "name": "Tejas Plus",
+    "category": "phones", "price_inr": 26999, "mrp_inr": 29999, "rating": 4.4, "stock": 21,
+    "emi_available": true, "no_cost_emi_months": [3, 6], "exchange_bonus_inr": 2000,
+    "highlights": ["67 W charging", "6000 mAh battery", "Vapour cooling plate"],
+    "specs": {"display": "6.7-inch FHD+ AMOLED, 120 Hz", "chipset": "Taarq T7", "ram_gb": 8, "storage_gb": 256, "battery_mah": 6000, "charging_w": 67, "main_camera": "50 MP OIS wide + 8 MP ultrawide", "front_camera": "16 MP", "os": "GalliOS 2"},
+    "colors": ["Marigold", "Charcoal"], "image": "/products/taarq-tejas-plus.svg"
+  },
+  {
+    "id": "ph-08", "slug": "nivaanq-nazar-pro", "brand": "Nivaanq", "name": "Nazar Pro",
+    "category": "phones", "price_inr": 31999, "mrp_inr": 35999, "rating": 4.5, "stock": 13,
+    "emi_available": true, "no_cost_emi_months": [3, 6], "exchange_bonus_inr": 2500,
+    "highlights": ["Dedicated 2x portrait lens", "256 GB storage", "67 W charging"],
+    "specs": {"display": "6.6-inch 1.5K AMOLED, 120 Hz", "chipset": "Taarq T8", "ram_gb": 8, "storage_gb": 256, "battery_mah": 5200, "charging_w": 67, "main_camera": "50 MP OIS wide + 12 MP ultrawide + 32 MP 2x portrait", "front_camera": "32 MP", "os": "GalliOS 2"},
+    "colors": ["Neem Green", "Sandstone"], "image": "/products/nivaanq-nazar-pro.svg"
+  },
+  {
+    "id": "ph-09", "slug": "aarvya-roshni-pro", "brand": "Aarvya", "name": "Roshni Pro",
+    "category": "phones", "price_inr": 37999, "mrp_inr": 41999, "rating": 4.6, "stock": 11,
+    "emi_available": true, "no_cost_emi_months": [3, 6, 9], "exchange_bonus_inr": 3000,
+    "highlights": ["3x optical telephoto camera", "Bright 1.5K display", "80 W charging"],
+    "specs": {"display": "6.7-inch 1.5K AMOLED, 120 Hz", "chipset": "Taarq T9", "ram_gb": 12, "storage_gb": 256, "battery_mah": 5200, "charging_w": 80, "main_camera": "50 MP OIS wide + 12 MP ultrawide + 10 MP 3x telephoto", "front_camera": "32 MP", "os": "GalliOS 3"},
+    "colors": ["Jamun Purple", "Cloud White"], "image": "/products/aarvya-roshni-pro.svg"
+  },
+  {
+    "id": "ph-10", "slug": "taarq-shikhar", "brand": "Taarq", "name": "Shikhar",
+    "category": "phones", "price_inr": 44999, "mrp_inr": 49999, "rating": 4.6, "stock": 9,
+    "emi_available": true, "no_cost_emi_months": [3, 6, 9], "exchange_bonus_inr": 3500,
+    "highlights": ["Flagship-class chipset", "100 W charging", "5500 mAh battery"],
+    "specs": {"display": "6.8-inch 1.5K AMOLED, 144 Hz", "chipset": "Taarq X1", "ram_gb": 12, "storage_gb": 256, "battery_mah": 5500, "charging_w": 100, "main_camera": "50 MP OIS wide + 12 MP ultrawide + 10 MP 3x telephoto", "front_camera": "32 MP", "os": "GalliOS 3"},
+    "colors": ["Charcoal", "Marigold"], "image": "/products/taarq-shikhar.svg"
+  },
+  {
+    "id": "ph-11", "slug": "nivaanq-nazar-max", "brand": "Nivaanq", "name": "Nazar Max",
+    "category": "phones", "price_inr": 52999, "mrp_inr": 57999, "rating": 4.7, "stock": 8,
+    "emi_available": true, "no_cost_emi_months": [3, 6, 9], "exchange_bonus_inr": 4000,
+    "highlights": ["5x optical telephoto camera", "512 GB storage", "Premium metal frame"],
+    "specs": {"display": "6.8-inch QHD+ AMOLED, 120 Hz", "chipset": "Taarq X2", "ram_gb": 12, "storage_gb": 512, "battery_mah": 5400, "charging_w": 80, "main_camera": "50 MP OIS wide + 48 MP ultrawide + 50 MP 5x telephoto", "front_camera": "32 MP", "os": "GalliOS 3"},
+    "colors": ["Neem Green", "Sandstone"], "image": "/products/nivaanq-nazar-max.svg"
+  },
+  {
+    "id": "ph-12", "slug": "aarvya-roshni-ultra", "brand": "Aarvya", "name": "Roshni Ultra",
+    "category": "phones", "price_inr": 64999, "mrp_inr": 69999, "rating": 4.7, "stock": 6,
+    "emi_available": true, "no_cost_emi_months": [3, 6, 9, 12], "exchange_bonus_inr": 5000,
+    "highlights": ["50 MP triple camera system", "QHD+ display", "512 GB storage"],
+    "specs": {"display": "6.8-inch QHD+ AMOLED, 120 Hz", "chipset": "Taarq X3", "ram_gb": 12, "storage_gb": 512, "battery_mah": 5500, "charging_w": 100, "main_camera": "50 MP OIS wide + 50 MP ultrawide + 50 MP 5x telephoto", "front_camera": "50 MP", "os": "GalliOS 3"},
+    "colors": ["Jamun Purple", "Cloud White"], "image": "/products/aarvya-roshni-ultra.svg"
+  },
+  {
+    "id": "ph-13", "slug": "nivaanq-nazar-studio", "brand": "Nivaanq", "name": "Nazar Studio",
+    "category": "phones", "price_inr": 74999, "mrp_inr": 79999, "rating": 4.8, "stock": 0,
+    "emi_available": true, "no_cost_emi_months": [3, 6, 9, 12], "exchange_bonus_inr": 6000,
+    "highlights": ["Creator-focused camera controls", "16 GB RAM", "Textured rear grip"],
+    "specs": {"display": "6.8-inch QHD+ AMOLED, 120 Hz", "chipset": "Taarq X4", "ram_gb": 16, "storage_gb": 512, "battery_mah": 5500, "charging_w": 100, "main_camera": "50 MP OIS wide + 50 MP ultrawide + 50 MP 5x telephoto", "front_camera": "50 MP", "os": "GalliOS 3"},
+    "colors": ["Sandstone", "Charcoal"], "image": "/products/nivaanq-nazar-studio.svg"
+  },
+  {
+    "id": "ph-14", "slug": "taarq-shikhar-ultra", "brand": "Taarq", "name": "Shikhar Ultra",
+    "category": "phones", "price_inr": 89999, "mrp_inr": 95999, "rating": 4.8, "stock": 4,
+    "emi_available": true, "no_cost_emi_months": [3, 6, 9, 12], "exchange_bonus_inr": 7000,
+    "highlights": ["1024 GB storage", "144 Hz QHD+ display", "120 W charging"],
+    "specs": {"display": "6.9-inch QHD+ AMOLED, 144 Hz", "chipset": "Taarq X5", "ram_gb": 16, "storage_gb": 1024, "battery_mah": 6000, "charging_w": 120, "main_camera": "50 MP OIS wide + 50 MP ultrawide + 50 MP 5x telephoto", "front_camera": "50 MP", "os": "GalliOS 3"},
+    "colors": ["Charcoal", "Monsoon Blue"], "image": "/products/taarq-shikhar-ultra.svg"
+  },
+  {
+    "id": "cam-01", "slug": "drishyaq-nayan-m1", "brand": "Drishyaq", "name": "Nayan M1",
+    "category": "cameras", "price_inr": 42999, "mrp_inr": 47999, "rating": 4.3, "stock": 10,
+    "emi_available": true, "no_cost_emi_months": [3, 6], "exchange_bonus_inr": 0,
+    "highlights": ["Beginner mirrorless kit", "16–50 mm kit lens included", "Articulating screen"],
+    "specs": {"sensor": "24 MP APS-C CMOS", "lens_mount": "Drishyaq D mount", "video": "4K at 30 fps", "weight_g": 410},
+    "colors": ["Charcoal", "Cloud White"], "image": "/products/drishyaq-nayan-m1.svg"
+  },
+  {
+    "id": "cam-02", "slug": "drishyaq-nayan-m2", "brand": "Drishyaq", "name": "Nayan M2",
+    "category": "cameras", "price_inr": 72999, "mrp_inr": 79999, "rating": 4.6, "stock": 5,
+    "emi_available": true, "no_cost_emi_months": [3, 6, 9], "exchange_bonus_inr": 0,
+    "highlights": ["Enthusiast mirrorless body", "In-body stabilisation", "Lens sold separately"],
+    "specs": {"sensor": "26 MP APS-C CMOS", "lens_mount": "Drishyaq D mount", "video": "4K at 60 fps", "weight_g": 485},
+    "colors": ["Charcoal"], "image": "/products/drishyaq-nayan-m2.svg"
+  },
+  {
+    "id": "cam-03", "slug": "nivaanq-jhalak-c1", "brand": "Nivaanq", "name": "Jhalak C1",
+    "category": "cameras", "price_inr": 24999, "mrp_inr": 28999, "rating": 4.1, "stock": 14,
+    "emi_available": true, "no_cost_emi_months": [3], "exchange_bonus_inr": 0,
+    "highlights": ["Pocket compact camera", "24–72 mm equivalent zoom", "Built-in lens"],
+    "specs": {"sensor": "20 MP 1-inch CMOS", "lens_mount": "Fixed lens", "video": "4K at 30 fps", "weight_g": 260},
+    "colors": ["Sandstone", "Charcoal"], "image": "/products/nivaanq-jhalak-c1.svg"
+  },
+  {
+    "id": "cam-04", "slug": "nivaanq-jhalak-c2", "brand": "Nivaanq", "name": "Jhalak C2",
+    "category": "cameras", "price_inr": 34999, "mrp_inr": 38999, "rating": 4.3, "stock": 7,
+    "emi_available": true, "no_cost_emi_months": [3, 6], "exchange_bonus_inr": 0,
+    "highlights": ["Travel compact camera", "24–120 mm equivalent zoom", "Flip-up screen"],
+    "specs": {"sensor": "20 MP 1-inch CMOS", "lens_mount": "Fixed lens", "video": "4K at 30 fps", "weight_g": 295},
+    "colors": ["Monsoon Blue", "Charcoal"], "image": "/products/nivaanq-jhalak-c2.svg"
+  },
+  {
+    "id": "cam-05", "slug": "taarq-raahi-a1", "brand": "Taarq", "name": "Raahi A1",
+    "category": "cameras", "price_inr": 16999, "mrp_inr": 19999, "rating": 4.2, "stock": 16,
+    "emi_available": true, "no_cost_emi_months": [3], "exchange_bonus_inr": 0,
+    "highlights": ["Compact action camera", "Water-resistant with included housing", "Electronic stabilisation"],
+    "specs": {"sensor": "12 MP 1/2.3-inch CMOS", "lens_mount": "Fixed ultrawide lens", "video": "4K at 30 fps", "weight_g": 125},
+    "colors": ["Charcoal", "Marigold"], "image": "/products/taarq-raahi-a1.svg"
+  },
+  {
+    "id": "cam-06", "slug": "taarq-raahi-a2", "brand": "Taarq", "name": "Raahi A2",
+    "category": "cameras", "price_inr": 27999, "mrp_inr": 31999, "rating": 4.4, "stock": 9,
+    "emi_available": true, "no_cost_emi_months": [3, 6], "exchange_bonus_inr": 0,
+    "highlights": ["Dual-screen action camera", "Water-resistant with included housing", "Electronic stabilisation"],
+    "specs": {"sensor": "20 MP 1/1.7-inch CMOS", "lens_mount": "Fixed ultrawide lens", "video": "4K at 60 fps", "weight_g": 145},
+    "colors": ["Charcoal"], "image": "/products/taarq-raahi-a2.svg"
+  },
+  {
+    "id": "acc-01", "slug": "dhvaniq-lehar-buds", "brand": "Dhvaniq", "name": "Lehar Buds",
+    "category": "accessories", "price_inr": 2499, "mrp_inr": 3499, "rating": 4.2, "stock": 55,
+    "emi_available": false, "no_cost_emi_months": [], "exchange_bonus_inr": 0,
+    "highlights": ["Wireless earbuds", "30 hours including charging case", "Passive noise isolation"],
+    "specs": {"kind": "earbuds", "connection": "Wireless audio", "weight_g": 46, "playback_hours": 30},
+    "colors": ["Cloud White", "Jamun Purple"], "image": "/products/dhvaniq-lehar-buds.svg"
+  },
+  {
+    "id": "acc-02", "slug": "aarvya-urja-bank", "brand": "Aarvya", "name": "Urja Bank",
+    "category": "accessories", "price_inr": 1999, "mrp_inr": 2499, "rating": 4.3, "stock": 38,
+    "emi_available": false, "no_cost_emi_months": [], "exchange_bonus_inr": 0,
+    "highlights": ["10000 mAh rated capacity", "22 W maximum output", "USB-C cable included"],
+    "specs": {"kind": "power_bank", "connection": "USB-C and USB-A", "weight_g": 210, "battery_mah": 10000, "charging_w": 22},
+    "colors": ["Monsoon Blue", "Charcoal"], "image": "/products/aarvya-urja-bank.svg"
+  },
+  {
+    "id": "acc-03", "slug": "taarq-bijli-charger", "brand": "Taarq", "name": "Bijli Charger",
+    "category": "accessories", "price_inr": 2999, "mrp_inr": 3999, "rating": 4.4, "stock": 27,
+    "emi_available": false, "no_cost_emi_months": [], "exchange_bonus_inr": 0,
+    "highlights": ["65 W maximum single-port output", "Two USB-C ports", "Cable sold separately"],
+    "specs": {"kind": "charger", "connection": "Dual USB-C", "weight_g": 120, "charging_w": 65},
+    "colors": ["Cloud White", "Charcoal"], "image": "/products/taarq-bijli-charger.svg"
+  },
+  {
+    "id": "acc-04", "slug": "drishyaq-sthir-tripod", "brand": "Drishyaq", "name": "Sthir Tripod",
+    "category": "accessories", "price_inr": 3499, "mrp_inr": 4499, "rating": 4.3, "stock": 20,
+    "emi_available": false, "no_cost_emi_months": [], "exchange_bonus_inr": 0,
+    "highlights": ["3 kg maximum load", "Phone clamp included", "Foldable travel tripod"],
+    "specs": {"kind": "tripod", "connection": "Standard camera screw and phone clamp", "weight_g": 900, "max_load_kg": 3},
+    "colors": ["Charcoal"], "image": "/products/drishyaq-sthir-tripod.svg"
+  }
+]

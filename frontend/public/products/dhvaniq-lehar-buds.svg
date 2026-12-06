@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-labelledby="title">
+  <title id="title">Dhvaniq Lehar Buds: original fictional device illustration</title>
+  <defs>
+    <linearGradient id="device" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1f5f9"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+    <radialGradient id="backdrop"><stop stop-color="#f1f5f9" stop-opacity=".3"/><stop offset="1" stop-color="#f4f4fa"/></radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="28" fill="#f4f4fa"/>
+  <circle cx="203" cy="196" r="171" fill="url(#backdrop)"/>
+  <ellipse cx="200" cy="352" rx="106" ry="13" fill="#182237" opacity=".08"/>
+
+        <g transform="rotate(-8 200 210)">
+          <rect x="103" y="201" width="194" height="108" rx="49" fill="#182237"/>
+          <rect x="108" y="197" width="184" height="105" rx="47" fill="url(#device)"/>
+          <path d="M111 233 H289" stroke="#fff" opacity=".5" stroke-width="2"/>
+          <circle cx="201" cy="275" r="3" fill="#f1f5f9"/>
+          <g fill="url(#device)" stroke="#64748b" stroke-width="2">
+            <path d="M133 105 Q127 88 149 83 Q171 79 174 103 V158 Q174 169 163 170 Q151 171 151 158 V120 Q138 121 133 105Z"/>
+            <path d="M226 103 Q229 79 251 83 Q273 88 267 105 Q262 121 249 120 V158 Q249 171 237 170 Q226 169 226 158Z"/>
+          </g>
+          <circle cx="145" cy="100" r="8" fill="#182237"/>
+          <circle cx="256" cy="100" r="8" fill="#182237"/>
+        </g>
+</svg>
