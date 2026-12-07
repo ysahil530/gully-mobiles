@@ -1,0 +1,40 @@
+# Backend-only blueprint. Configure the key/model privately in Render.
+# Free service storage is ephemeral; do not mistake .chroma for a durable disk.
+services:
+  - type: web
+    name: gullymobiles-api
+    runtime: python
+    plan: free
+    autoDeploy: false
+    buildCommand: pip install uv==0.13.13 && uv sync --locked --no-dev --project backend
+    startCommand: backend/.venv/bin/uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.15
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_CHAT_MODEL
+        sync: false
+      - key: GEMINI_EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: CHROMA_PATH
+        value: .chroma
+      - key: MAX_ITERATIONS
+        value: "6"
+      - key: MAX_TOOL_CALLS
+        value: "6"
+      - key: MAX_PROVIDER_RETRIES
+        value: "1"
+      - key: MAX_INPUT_TOKENS
+        value: "16000"
+      - key: MAX_OUTPUT_TOKENS
+        value: "2048"
+      - key: REQUEST_TOKEN_BUDGET
+        value: "48000"
+      - key: SESSION_TOKEN_BUDGET
+        value: "300000"
+      - key: REQUEST_TIMEOUT_S
+        value: "60"
+      - key: RATE_LIMIT_PER_MIN
+        value: "20"

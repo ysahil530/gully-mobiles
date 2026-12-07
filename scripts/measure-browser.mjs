@@ -11,6 +11,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(resolve(root, 'frontend/package.json'));
 const { chromium } = require('playwright');
 const reports = resolve(root, 'docs/reports');
+const phase = process.argv.find((arg) => arg.startsWith('--phase='))?.split('=')[1] ?? '2';
+if (!/^(2|6|7)(-baseline)?$/.test(phase)) throw new Error('Choose phase 2, 6, or 7, optionally with -baseline.');
 const smokeOption = process.argv.find((arg) => arg.startsWith('--smoke-width='));
 const smoke = process.argv.includes('--smoke') || Boolean(smokeOption);
 const smokeWidth = Number(smokeOption?.split('=')[1] ?? 360);
@@ -151,25 +153,36 @@ try {
   await browser.close();
 }
 
-// The hero uses only these opaque gradient stops. Checking every foreground
-// against the brightest and darkest stops is stricter than a sampled frame.
+// Compute the relevant opaque hero text/background pairs for each design.
 function luminance(hex) {
   const channels = hex.match(/[a-f\d]{2}/gi).map((pair) => parseInt(pair, 16) / 255)
     .map((value) => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
   return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
 }
 const contrast = [];
-for (const foreground of ['#ffffff', '#f3f1ff', '#e2f88c', '#d9f782', '#eeeaf8', '#e6def4', '#e5ddf6', '#e7e0f6']) {
-  for (const background of ['#55408d', '#38265e', '#211735', '#24183e', '#342452']) {
+if (phase === '7') {
+  for (const [foreground, background] of [
+    ['#1c1b19', '#ffffff'], ['#5a5651', '#ffffff'], ['#006b55', '#ffffff'],
+    ['#ffffff', '#006b55'], ['#005543', '#e8eee8'],
+  ]) {
     const light = Math.max(luminance(foreground), luminance(background));
     const dark = Math.min(luminance(foreground), luminance(background));
     const ratio = (light + .05) / (dark + .05);
     contrast.push({ foreground, background, ratio, pass: ratio >= 4.5 });
   }
-}
-for (const [foreground, background] of [['#1b1b24', '#f4f6c5'], ['#25233a', '#e2f88c']]) {
-  const ratio = (luminance(background) + .05) / (luminance(foreground) + .05);
-  contrast.push({ foreground, background, ratio, pass: ratio >= 4.5 });
+} else {
+  for (const foreground of ['#ffffff', '#f3f1ff', '#e2f88c', '#d9f782', '#eeeaf8', '#e6def4', '#e5ddf6', '#e7e0f6']) {
+    for (const background of ['#55408d', '#38265e', '#211735', '#24183e', '#342452']) {
+      const light = Math.max(luminance(foreground), luminance(background));
+      const dark = Math.min(luminance(foreground), luminance(background));
+      const ratio = (light + .05) / (dark + .05);
+      contrast.push({ foreground, background, ratio, pass: ratio >= 4.5 });
+    }
+  }
+  for (const [foreground, background] of [['#1b1b24', '#f4f6c5'], ['#25233a', '#e2f88c']]) {
+    const ratio = (luminance(background) + .05) / (luminance(foreground) + .05);
+    contrast.push({ foreground, background, ratio, pass: ratio >= 4.5 });
+  }
 }
 await mkdir(reports, { recursive: true });
 const output = { measured_at: new Date().toISOString(), build_hash: buildHash,
@@ -177,10 +190,11 @@ const output = { measured_at: new Date().toISOString(), build_hash: buildHash,
   limitations: 'Not field/CrUX INP. Fewer than 50 scripted interactions per route. Upper bound = max(16, worst measured duration + 8ms quantization margin). Event Timing omits later events below 16ms; first-input is separately observed.',
   scope: smoke ? `home-${smokeWidth} smoke diagnostic` : 'full route/width grid',
   results, all_sampled_targets_pass: results.length === (smoke ? 1 : 12) && results.every((row) => row.pass) };
-await writeFile(resolve(reports, smoke ? `interactions-phase-2-smoke-${smokeWidth}.json` : 'interactions-phase-2.json'), JSON.stringify(output, null, 2) + '\n');
-await writeFile(resolve(reports, 'initial-js-phase-2.json'), JSON.stringify(bundle, null, 2) + '\n');
-await writeFile(resolve(reports, 'hero-contrast-phase-2.json'), JSON.stringify({
-  method: 'WCAG relative luminance, all hero text colours vs every opaque gradient stop; shared CSS colours',
+await writeFile(resolve(reports, smoke ? `interactions-phase-${phase}-smoke-${smokeWidth}.json` : `interactions-phase-${phase}.json`), JSON.stringify(output, null, 2) + '\n');
+await writeFile(resolve(reports, `initial-js-phase-${phase}.json`), JSON.stringify(bundle, null, 2) + '\n');
+await writeFile(resolve(reports, `hero-contrast-phase-${phase}.json`), JSON.stringify({
+  method: phase === '7' ? 'WCAG relative luminance for opaque hero text and surface colour pairs; not an in-context audit'
+    : 'WCAG relative luminance, all hero text colours vs every opaque gradient stop; shared CSS colours',
   results: contrast, all_pass: contrast.every((row) => row.pass),
 }, null, 2) + '\n');
 if (!output.all_sampled_targets_pass || !bundle.pass || !contrast.every((row) => row.pass)) process.exitCode = 1;

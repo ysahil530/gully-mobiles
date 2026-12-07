@@ -1,5 +1,5 @@
 type IconName = 'search' | 'bag' | 'arrow' | 'sparkle' | 'phone' | 'camera' | 'headphones'
-  | 'close' | 'minus' | 'plus' | 'truck' | 'shield' | 'exchange' | 'chevron' | 'filter';
+  | 'close' | 'minus' | 'plus' | 'truck' | 'shield' | 'exchange' | 'chevron' | 'filter' | 'pause' | 'play';
 
 const paths: Record<IconName, React.ReactNode> = {
   search: <><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></>,
@@ -17,6 +17,8 @@ const paths: Record<IconName, React.ReactNode> = {
   exchange: <><path d="M4 8h15l-3-3M20 16H5l3 3" /></>,
   chevron: <path d="m9 6 6 6-6 6" />,
   filter: <><path d="M4 7h16M4 17h16" /><circle cx="9" cy="7" r="2" fill="currentColor" /><circle cx="15" cy="17" r="2" fill="currentColor" /></>,
+  pause: <><path d="M9 5v14M15 5v14" strokeWidth="3" /></>,
+  play: <path d="m8 5 11 7-11 7V5Z" fill="currentColor" stroke="none" />,
 };
 
 export function Icon({ name, size = 20, className = '' }: { name: IconName; size?: number; className?: string }) {

@@ -1,0 +1,25 @@
+{
+  "valid": [
+    {"blocks":[{"type":"text","content":"A grounded shopping answer."}],"citations":["kn-04"]},
+    {"blocks":[{"type":"product_carousel","product_ids":["ph-06"]}]},
+    {"blocks":[{"type":"comparison_table","product_ids":["ph-05","ph-06"],"highlight_row":"main_camera"}]},
+    {"blocks":[{"type":"emi_calculator","product_id":"ph-06","default_months":6}]},
+    {"blocks":[{"type":"delivery_card","product_id":"ph-06","pincode":"110001","result":{"status":"available","days":3,"message":"Demo estimate."}}]},
+    {"blocks":[{"type":"delivery_card","product_id":"ph-06","pincode":"123","result":{"status":"invalid","message":"Invalid pincode."}}]},
+    {"blocks":[{"type":"follow_ups","items":["Compare the camera options?"]}]}
+  ],
+  "invalid": [
+    {"blocks":[]},
+    {"blocks":[{"type":"unknown","content":"Unknown type."}]},
+    {"blocks":[{"type":"text","content":""}]},
+    {"blocks":[{"type":"text","content":"Hello","price_inr":1}]},
+    {"blocks":[{"type":"product_carousel","product_ids":["real-brand"]}]},
+    {"blocks":[{"type":"comparison_table","product_ids":["ph-06"]}]},
+    {"blocks":[{"type":"emi_calculator","product_id":"ph-06","default_months":0}]},
+    {"blocks":[{"type":"emi_calculator","product_id":"ph-06","default_months":61}]},
+    {"blocks":[{"type":"delivery_card","product_id":"ph-06","pincode":"110001","result":{"status":"available","message":"No estimate."}}]},
+    {"blocks":[{"type":"delivery_card","product_id":"ph-06","pincode":"900001","result":{"status":"unavailable","days":3,"message":"Not available."}}]},
+    {"blocks":[{"type":"follow_ups","items":[]}]},
+    {"blocks":[{"type":"text","content":"Hello"}],"citations":["made-up-source"]}
+  ]
+}

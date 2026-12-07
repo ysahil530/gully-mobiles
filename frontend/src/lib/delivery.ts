@@ -11,7 +11,7 @@ export function checkMockDelivery(pincode: string, stock: number): DeliveryResul
   }
   if (stock <= 0) return { kind: 'out-of-stock', message: 'This item is currently out of stock.' };
   const region = Number(pincode[0]);
-  if (region === 9) return { kind: 'unavailable', message: 'Delivery is not available to this pincode in the demo.' };
+  if (region === 9) return { kind: 'unavailable', message: 'Delivery is not available to this pincode.' };
   const days = region <= 3 ? 3 : region <= 6 ? 4 : 5;
-  return { kind: 'available', days, message: `Estimated delivery in ${days} days (demo estimate).` };
+  return { kind: 'available', days, message: `Estimated delivery in ${days} days.` };
 }

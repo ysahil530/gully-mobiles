@@ -25,10 +25,11 @@ const config: Config = {
   },
   setupFilesAfterEnv: ['<rootDir>/tests/setup.ts'],
   clearMocks: true,
-  collectCoverageFrom: ['src/lib/**/*.{ts,tsx}', '!src/lib/env.ts'],
+  collectCoverageFrom: ['src/lib/**/*.{ts,tsx}', '!src/lib/env.ts', 'src/components/AssistantBlocks.tsx'],
   coverageThreshold: {
     global: {},
     './src/lib/': { lines: 80, branches: 80 },
+    './src/components/AssistantBlocks.tsx': { lines: 80, branches: 80 },
   },
   coverageReporters: ['text', 'json-summary', 'lcov'],
 };

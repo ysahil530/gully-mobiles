@@ -8,6 +8,7 @@ from pydantic import TypeAdapter, ValidationError
 from app.config import Settings, load_settings
 from app.data import KNOWLEDGE_FILE, PRODUCTS_FILE, load_catalogue
 from app.main import app
+from app.rag import RagIndex
 from app.schemas import Product
 
 
@@ -29,14 +30,17 @@ def test_catalogue_shape_assets_and_references() -> None:
     assert max(phones) <= 90000
 
 
-def test_health_and_openapi_do_not_need_gemini(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_health_and_openapi_do_not_need_gemini(
+    monkeypatch: pytest.MonkeyPatch, fake_index: RagIndex
+) -> None:
     monkeypatch.setenv("GEMINI_API_KEY", "")
+    monkeypatch.setattr("app.main.open_index", lambda settings: fake_index)
     with TestClient(app) as client:
         response = client.get("/api/health")
         assert response.status_code == 200
         assert response.json() == {
             "status": "ok",
-            "phase": 1,
+            "phase": 6,
             "products": 24,
             "knowledge_entries": 40,
         }
@@ -46,14 +50,20 @@ def test_health_and_openapi_do_not_need_gemini(monkeypatch: pytest.MonkeyPatch) 
 def test_committed_openapi_matches_application() -> None:
     schema_file = Path(__file__).resolve().parents[1] / "openapi.json"
     assert json.loads(schema_file.read_text(encoding="utf-8")) == app.openapi()
+    assert app.openapi()["info"]["title"] == "GullyMobiles API"
 
 
 def test_config_defaults_environment_and_secret_redaction(monkeypatch: pytest.MonkeyPatch) -> None:
     for name in Settings.model_fields:
         monkeypatch.delenv(name.upper(), raising=False)
     defaults = load_settings(read_dotenv=False)
+    assert defaults.gemini_chat_model == "gemini-3.8-flash"
     assert defaults.max_iterations == 4
-    assert defaults.request_token_budget == 12000
+    assert defaults.max_input_tokens == 16000
+    assert defaults.max_output_tokens == 2048
+    assert defaults.request_token_budget == 48000
+    assert defaults.session_token_budget == 300000
+    assert defaults.max_provider_retries == 1
     monkeypatch.setenv("MAX_ITERATIONS", "2")
     monkeypatch.setenv("GEMINI_API_KEY", "dummy-test-key-not-a-real-secret")
     monkeypatch.setenv("CHROMA_PATH", "test-index")
@@ -65,6 +75,12 @@ def test_config_defaults_environment_and_secret_redaction(monkeypatch: pytest.Mo
     monkeypatch.setenv("MAX_ITERATIONS", "0")
     with pytest.raises(ValidationError):
         load_settings(read_dotenv=False)
+
+
+@pytest.mark.parametrize("value", [-1, 3])
+def test_provider_retries_are_bounded(value: int) -> None:
+    with pytest.raises(ValidationError):
+        Settings(max_provider_retries=value)
 
 
 @pytest.mark.parametrize(

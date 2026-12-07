@@ -1,5 +1,5 @@
 {
-  "name": "gadget-galli-workspace",
+  "name": "gullymobiles-workspace",
   "private": true,
   "scripts": {
     "dev": "npm --prefix frontend run dev",

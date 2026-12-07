@@ -30,7 +30,13 @@ def main() -> int:
     parser.add_argument("--width", action="append", type=int, choices=WIDTHS)
     parser.add_argument("--route", action="append", choices=ROUTES)
     parser.add_argument("--report-directory", default="lighthouse-phase-2")
+    parser.add_argument(
+        "--base-url", default=BASE, help="Production preview or deployed HTTPS origin."
+    )
     args = parser.parse_args()
+    base = args.base_url.rstrip("/")
+    if not base.startswith(("http://127.0.0.1:", "https://")):
+        parser.error("Use the local production preview or a deployed HTTPS origin.")
     widths = args.width or WIDTHS
     routes = {
         name: path
@@ -38,22 +44,19 @@ def main() -> int:
         if not args.route or name in args.route
     }
     reports = ROOT / "docs" / "reports" / args.report_directory
-    build_hash = hashlib.sha256(
-        (FRONTEND / "dist" / "index.html").read_bytes()
-    ).hexdigest()
+    build_hash = None
     node = shutil.which("node")
     lighthouse = FRONTEND / "node_modules" / "lighthouse" / "cli" / "index.js"
     if not node or not lighthouse.exists():
         print("Install the Lighthouse dev dependency in frontend first.")
         return 1
     try:
-        with urlopen(BASE, timeout=5) as response:
+        with urlopen(base, timeout=15) as response:
             if response.status != 200:
                 raise RuntimeError("Preview is not responding with HTTP 200.")
+            build_hash = hashlib.sha256(response.read()).hexdigest()
     except (URLError, OSError) as error:
-        print(
-            f"Start the production preview on {BASE} before running this script: {error}"
-        )
+        print(f"The production origin {base} is unavailable: {error}")
         return 1
 
     reports.mkdir(parents=True, exist_ok=True)
@@ -64,7 +67,7 @@ def main() -> int:
             command = [
                 node,
                 str(lighthouse),
-                BASE + path,
+                base + path,
                 "--output=json",
                 "--output=html",
                 f"--output-path={target}",
@@ -142,7 +145,8 @@ def main() -> int:
     output = {
         "measured_at": datetime.now(UTC).isoformat(),
         "build_hash": build_hash,
-        "method": "Lighthouse mobile form factor, simulated throttling; production preview; backend off",
+        "base_url": base,
+        "method": "Lighthouse mobile form factor, simulated throttling; production origin; no AI interaction",
         "note": "INP requires field or explicit interaction data; missing values are not treated as a pass.",
         "results": summary,
         "all_lab_targets_pass": len(summary) == len(widths) * len(routes)

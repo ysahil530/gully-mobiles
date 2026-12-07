@@ -4,11 +4,26 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Meet Gadget Galli, a fictional Indian gadget store with delightful devices and demo festival offers." />
-    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="description" content="GullyMobiles: phones and cameras, curated. Browse devices, prices and offers." />
+    <meta name="theme-color" content="#FAF7F0" />
+    <script>
+      // Preload only on the home route; the media queries match the picture sources.
+      if (location.pathname === '/') {
+        for (const image of [
+          ['(max-width: 767px)', '/images/hero-mobile-768.webp', '/images/hero-mobile-480.webp 480w, /images/hero-mobile-768.webp 768w, /images/hero-mobile-1024.webp 1024w', '(min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)'],
+          ['(min-width: 768px)', '/images/hero-desktop-1440.webp', '/images/hero-desktop-960.webp 960w, /images/hero-desktop-1440.webp 1440w, /images/hero-desktop-1920.webp 1920w, /images/hero-desktop-2400.webp 2400w', '(min-width: 1384px) 1320px, calc(100vw - 64px)']
+        ]) {
+          const link = document.createElement('link');
+          link.rel = 'preload'; link.as = 'image'; link.type = 'image/webp';
+          link.media = image[0]; link.href = image[1];
+          link.setAttribute('imagesrcset', image[2]); link.setAttribute('imagesizes', image[3]);
+          link.setAttribute('fetchpriority', 'high'); document.head.appendChild(link);
+        }
+        /* HOME_MODULE_PRELOAD */
+      }
+    </script>
     <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/hero-device.svg" as="image" fetchpriority="high" />
-    <title>Good tech, good life | Gadget Galli</title>
+    <title>Phones and cameras, curated | GullyMobiles</title>
   </head>
   <body>
     <div id="root"></div>

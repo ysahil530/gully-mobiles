@@ -12,7 +12,7 @@ export function useDebouncedValue<T>(value: T, delay: number): T {
 
 export function usePageMeta(title: string, description: string): void {
   useEffect(() => {
-    document.title = `${title} | Gadget Galli`;
+    document.title = `${title} | GullyMobiles`;
     document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', description);
   }, [title, description]);
 }

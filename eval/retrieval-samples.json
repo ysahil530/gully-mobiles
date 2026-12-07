@@ -1,0 +1,52 @@
+[
+  {
+    "query": "Aarvya Roshni RAM storage and main camera specs",
+    "filters": {"category": "phones", "brand": "Aarvya", "types": ["product"]},
+    "expected_source_ids": ["ph-06"]
+  },
+  {
+    "query": "best low light camera phone under 25000",
+    "filters": {"category": "phones", "max_price": 25000},
+    "expected_source_ids": ["kn-04", "ph-06"]
+  },
+  {
+    "query": "sasta phone for study and family calls",
+    "filters": {"category": "phones", "max_price": 15000},
+    "expected_source_ids": ["kn-01", "ph-01", "ph-03"]
+  },
+  {
+    "query": "कैमरा वाला फोन चुनने का आसान तरीका",
+    "filters": {"types": ["buying_guide"]},
+    "expected_source_ids": ["kn-30", "kn-13"]
+  },
+  {
+    "query": "how to choose my first mirrorless camera and lens kit",
+    "filters": {"types": ["review", "buying_guide"]},
+    "expected_source_ids": ["kn-15", "kn-09"]
+  },
+  {
+    "query": "Taarq Raahi A1 action camera daylight review weaknesses",
+    "filters": {"category": "cameras", "brand": "Taarq"},
+    "expected_source_ids": ["kn-11", "cam-05"]
+  },
+  {
+    "query": "Dhvaniq Lehar Buds battery listening limitations",
+    "filters": {"category": "accessories", "brand": "Dhvaniq"},
+    "expected_source_ids": ["kn-12", "acc-01"]
+  },
+  {
+    "query": "no cost EMI processing fees total amount terms",
+    "filters": {"types": ["buying_guide", "policy"]},
+    "expected_source_ids": ["kn-18", "kn-36", "kn-17"]
+  },
+  {
+    "query": "exchange old phone inspection bonus offer rules",
+    "filters": {"types": ["policy", "buying_guide"]},
+    "expected_source_ids": ["kn-37", "kn-19"]
+  },
+  {
+    "query": "returns damaged device replacement warranty exclusions",
+    "filters": {"types": ["policy"]},
+    "expected_source_ids": ["kn-33", "kn-34"]
+  }
+]

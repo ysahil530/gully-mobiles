@@ -1,7 +1,7 @@
 [project]
-name = "gadget-galli-backend"
+name = "gullymobiles-backend"
 version = "0.1.0"
-description = "Small, readable shopping RAG backend; no LLM calls in Phase 1."
+description = "Small, direct shopping RAG backend; no agent framework."
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "fastapi>=0.115,<1",
@@ -34,4 +34,4 @@ select = ["E", "F", "I", "UP", "B"]
 python_version = "3.13"
 strict = true
 explicit_package_bases = true
-files = ["app", "tests"]
+files = ["app", "scripts", "tests"]

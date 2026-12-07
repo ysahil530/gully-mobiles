@@ -1,11 +1,14 @@
 {
-  "name": "gadget-galli-frontend",
+  "name": "gullymobiles-frontend",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node sync-product-photos.mjs",
     "dev": "vite --host 127.0.0.1",
+    "prebuild": "node sync-product-photos.mjs",
     "build": "tsc -b && vite build",
+    "prebuild:analyze": "node sync-product-photos.mjs",
     "build:analyze": "tsc -b && vite build --mode analyze",
     "preview": "vite preview --host 127.0.0.1",
     "lint": "eslint . --max-warnings 0",
@@ -13,7 +16,8 @@
     "test": "jest --runInBand",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage --runInBand",
-    "test:e2e": "npm run build && playwright test"
+    "test:e2e": "npm run build && playwright test",
+    "lhci": "lhci autorun"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -25,6 +29,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@fontsource-variable/manrope": "5.3.2",
+    "@lhci/cli": "0.15.1",
     "@playwright/test": "^1.65.2",
     "@swc/core": "^1.16.30",
     "@swc/jest": "^0.2.39",

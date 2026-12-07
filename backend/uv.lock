@@ -538,7 +538,7 @@ wheels = [
 ]
 
 [[package]]
-name = "gadget-galli-backend"
+name = "gullymobiles-backend"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

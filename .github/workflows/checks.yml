@@ -1,0 +1,77 @@
+name: Checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    # Explicit Bash enables pipefail, so tee cannot mask an LHCI failure.
+    shell: bash
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.13"
+      - run: uv sync --locked --project backend
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: python scripts/check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tests-and-coverage
+          path: |
+            docs/reports
+            frontend/test-results
+          retention-days: 14
+
+  performance:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run build:analyze
+        working-directory: frontend
+      - run: npm run lhci 2>&1 | tee ../docs/reports/lighthouse-ci-phase-6.txt
+        working-directory: frontend
+      - run: python scripts/audit.py --phase 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-performance
+          path: |
+            docs/reports
+            frontend/.lighthouseci
+          retention-days: 14

@@ -1,12 +1,13 @@
 """Runtime contracts mirror frontend/src/lib/schemas.ts; facts stay in JSON."""
 
 from typing import Annotated, Literal, Self
+from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Label = Annotated[str, Field(min_length=1)]
 PositiveInt = Annotated[int, Field(gt=0)]
-ProductId = Annotated[str, Field(pattern=r"^(ph|cam|acc)-\d{2}$")]
+ProductId = Annotated[str, Field(pattern=r"^(ph|cam|acc)-[0-9]{2}$")]
 
 
 class StrictModel(BaseModel):
@@ -88,7 +89,7 @@ Product = Annotated[Phone | Camera | Accessory, Field(discriminator="category")]
 
 
 class KnowledgeEntry(StrictModel):
-    id: Annotated[str, Field(pattern=r"^kn-\d{2}$")]
+    id: Annotated[str, Field(pattern=r"^kn-[0-9]{2}$")]
     type: Literal["review", "buying_guide", "policy"]
     title: Label
     product_id: ProductId | None = None
@@ -103,6 +104,95 @@ class KnowledgeEntry(StrictModel):
 
 class HealthResponse(StrictModel):
     status: Literal["ok"]
-    phase: Literal[1]
+    phase: Literal[6]
     products: int
     knowledge_entries: int
+
+
+# ID-only blocks keep display facts in the catalogue, never in generated markup.
+class TextBlock(StrictModel):
+    type: Literal["text"] = "text"
+    content: Annotated[str, Field(min_length=1, max_length=4000)]
+
+
+class ProductCarousel(StrictModel):
+    type: Literal["product_carousel"] = "product_carousel"
+    product_ids: Annotated[list[ProductId], Field(min_length=1, max_length=6)]
+
+
+class ComparisonTable(StrictModel):
+    type: Literal["comparison_table"] = "comparison_table"
+    product_ids: Annotated[list[ProductId], Field(min_length=2, max_length=3)]
+    highlight_row: Annotated[str, Field(min_length=1, max_length=60)] | None = None
+
+
+class EmiCalculator(StrictModel):
+    type: Literal["emi_calculator"] = "emi_calculator"
+    product_id: ProductId
+    default_months: Annotated[int, Field(ge=1, le=60)]
+
+
+class DeliveryResult(StrictModel):
+    status: Literal["available", "unavailable", "out_of_stock", "invalid"]
+    days: Annotated[int, Field(ge=1, le=30)] | None = None
+    message: Annotated[str, Field(min_length=1, max_length=300)]
+
+    @model_validator(mode="after")
+    def consistent_days(self) -> Self:
+        if (self.status == "available") != (self.days is not None):
+            raise ValueError("Only available delivery has an estimate.")
+        return self
+
+
+class DeliveryCard(StrictModel):
+    type: Literal["delivery_card"] = "delivery_card"
+    product_id: ProductId
+    pincode: Annotated[str, Field(min_length=1, max_length=16)]
+    result: DeliveryResult
+
+
+class FollowUps(StrictModel):
+    type: Literal["follow_ups"] = "follow_ups"
+    items: Annotated[
+        list[Annotated[str, Field(min_length=1, max_length=160)]], Field(min_length=1, max_length=4)
+    ]
+
+
+Block = Annotated[
+    TextBlock | ProductCarousel | ComparisonTable | EmiCalculator | DeliveryCard | FollowUps,
+    Field(discriminator="type"),
+]
+KnowledgeId = Annotated[str, Field(pattern=r"^kn-[0-9]{2}$")]
+
+
+class AgentAnswer(StrictModel):
+    blocks: Annotated[list[Block], Field(min_length=1, max_length=10)]
+    citations: Annotated[list[KnowledgeId], Field(max_length=10)] = Field(default_factory=list)
+
+
+class ChatTurn(StrictModel):
+    role: Literal["user", "assistant"]
+    content: Annotated[str, Field(min_length=1, max_length=4000)]
+
+
+class AgentRequest(StrictModel):
+    message: Annotated[str, Field(min_length=1, max_length=4000)]
+    session_id: Annotated[str, Field(pattern=r"^[a-f0-9]{32}$")] = Field(
+        default_factory=lambda: uuid4().hex
+    )
+    history: Annotated[list[ChatTurn], Field(max_length=12)] = Field(default_factory=list)
+
+
+class TokenUsage(StrictModel):
+    input_tokens: Annotated[int, Field(ge=0)] = 0
+    output_tokens: Annotated[int, Field(ge=0)] = 0
+    thinking_tokens: Annotated[int, Field(ge=0)] = 0
+    cached_tokens: Annotated[int, Field(ge=0)] = 0
+    total_tokens: Annotated[int, Field(ge=0)] = 0
+
+
+class SourceCitation(StrictModel):
+    id: KnowledgeId
+    title: Label
+    text: Label
+    product_id: ProductId | None = None

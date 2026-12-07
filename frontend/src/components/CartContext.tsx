@@ -5,7 +5,9 @@ import { z } from 'zod';
 import { products } from '@/lib/data';
 import type { Product } from '@/lib/schemas';
 
-const STORAGE_KEY = 'gadget-galli:cart:v1';
+const STORAGE_KEY = 'gullymobiles:cart:v1';
+// Read the previous key only when the new key is absent; an empty new cart wins.
+const LEGACY_STORAGE_KEY = 'gadget-galli:cart:v1';
 const storedCart = z.array(z.strictObject({
   id: z.string(),
   quantity: z.number().int().positive().safe(),
@@ -26,7 +28,7 @@ const CartContext = createContext<CartValue | null>(null);
 
 function restoreCart(): Quantities {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return {};
     const parsed = storedCart.safeParse(JSON.parse(raw));
     if (!parsed.success) return {};
@@ -58,6 +60,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       const data = Object.entries(items).map(([id, quantity]) => ({ id, quantity }));
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      // Remove the legacy copy only after the new write succeeds.
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
     } catch {
       // Shopping remains usable for this session even if storage is unavailable.
     }

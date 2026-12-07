@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
 import { MemoryRouter } from 'react-router-dom';
@@ -14,9 +14,13 @@ it('renders the home route offline with a single main heading and accessible lan
   globalThis.fetch = fetchMock;
   try {
     const { container } = start();
-    expect(await screen.findByRole('heading', { level: 1, name: /a little more wow/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /phones, cameras and accessories/i })).toBeInTheDocument();
     expect(screen.getByRole('main')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /GullyMobiles.*Home/ })).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toHaveTextContent('fictional products');
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('Phones and cameras, curated');
+    await waitFor(() => expect(document.title).toBe('Phones and cameras, curated | GullyMobiles'));
+    expect(container).not.toHaveTextContent('Gadget Galli');
     expect(fetchMock).not.toHaveBeenCalled();
     expect(await axe(container)).toHaveNoViolations();
   } finally {
@@ -42,19 +46,26 @@ it('opens a focus-managed cart, updates it and returns focus on Escape', async (
   expect(screen.getByRole('button', { name: 'Shopping bag, 2 items' })).toHaveFocus();
 });
 
-it('searches and filters locally, then hands the exact weak query to the upcoming AI', async () => {
+it('searches locally, then sends the exact weak query to the AI', async () => {
   const user = userEvent.setup();
-  start('/search?q=galactic%20mango');
-  expect(await screen.findByRole('heading', { name: '0 good finds' })).toBeInTheDocument();
-  const ask = within(screen.getByRole('region', { name: '0 good finds' })).getByRole('button', { name: 'Ask AI' });
-  await user.click(ask);
-  const dialog = screen.getByRole('dialog', { name: /a little help/i });
-  expect(within(dialog).getByText('galactic mango')).toBeInTheDocument();
-  expect(within(dialog).getByText(/No message has been sent/)).toBeInTheDocument();
-  expect(sessionStorage.getItem('gadget-galli:assistant-draft')).toBe('galactic mango');
-  await user.keyboard('{Escape}');
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  expect(ask).toBeInTheDocument();
+  const previous = globalThis.fetch;
+  const fetchMock = jest.fn().mockRejectedValue(new Error('offline'));
+  globalThis.fetch = fetchMock;
+  try {
+    start('/search?q=galactic%20mango');
+    expect(await screen.findByRole('heading', { name: '0 good finds' })).toBeInTheDocument();
+    const ask = within(screen.getByRole('region', { name: '0 good finds' })).getByRole('button', { name: 'Ask AI' });
+    await user.click(ask);
+    const dialog = await screen.findByRole('dialog', { name: /ask gullymobiles ai/i });
+    expect(await within(dialog).findByText('galactic mango')).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalled();
+    expect(JSON.parse(fetchMock.mock.calls[0]![1]!.body as string).message).toBe('galactic mango');
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(ask).toHaveFocus();
+  } finally {
+    globalThis.fetch = previous;
+  }
 });
 
 it('debounces a search and supports category, brand, price and sorting filters', async () => {
@@ -90,10 +101,12 @@ it('shows only listed offers and validates local demo delivery', async () => {
   const user = userEvent.setup();
   const { container } = start('/product/aarvya-roshni');
   expect(await screen.findByRole('heading', { level: 1, name: /Roshni/ })).toBeInTheDocument();
-  expect(screen.getByText('₹23,999')).toBeInTheDocument();
+  expect(within(screen.getByRole('region', { name: 'Aarvya Roshni gallery' })).getByRole('img')).toHaveAttribute('src', '/images/category-mobiles-480.webp');
+  expect(screen.queryByText('Available colours')).not.toBeInTheDocument();
+  expect(screen.getAllByText('₹23,999')).toHaveLength(2); // Detail and mobile sticky bar.
   expect(screen.getByText(/No-cost EMI on 3, 6 months/)).toBeInTheDocument();
   expect(screen.getByText(/₹2,000 exchange bonus/)).toBeInTheDocument();
-  const input = screen.getByLabelText('Check demo delivery');
+  const input = screen.getByLabelText('Check delivery');
   await user.type(input, '012345');
   await user.click(screen.getByRole('button', { name: 'Check' }));
   expect(input).toHaveAttribute('aria-invalid', 'true');
@@ -101,9 +114,20 @@ it('shows only listed offers and validates local demo delivery', async () => {
   await user.clear(input);
   await user.type(input, '110001');
   await user.click(screen.getByRole('button', { name: 'Check' }));
-  expect(screen.getByText('Estimated delivery in 3 days (demo estimate).')).toBeInTheDocument();
+  expect(screen.getByText('Estimated delivery in 3 days.')).toBeInTheDocument();
   expect(await axe(container)).toHaveNoViolations();
 });
+
+it.each(['/', '/search?q=camera', '/product/aarvya-roshni', '/policies'])(
+  'keeps fictional/demo boilerplate only in the footer on %s', async (route) => {
+    start(route);
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.getByRole('main')).not.toHaveTextContent(/fictional|\bdemo\b/i);
+    expect(screen.getByRole('banner')).not.toHaveTextContent(/fictional|\bdemo\b/i);
+    expect(screen.getByRole('contentinfo')).toHaveTextContent(/fictional products/i);
+    expect(screen.getByRole('contentinfo')).toHaveTextContent(/no checkout, payments, real orders/i);
+  },
+);
 
 it('recovers for missing products and disables adding out-of-stock items', async () => {
   const first = start('/product/not-a-product');
