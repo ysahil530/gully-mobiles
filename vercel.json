@@ -1,16 +1,16 @@
 {
   "framework": null,
-  "installCommand": "npm --prefix frontend ci",
   "buildCommand": "npm --prefix frontend run build",
   "outputDirectory": "frontend/dist",
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://replace-backend-host.example.invalid/api/:path*"
+      "destination": "https://gullymobiles-api.onrender.com/api/:path*"
     },
     {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "installCommand": "npm --prefix frontend ci"
 }
