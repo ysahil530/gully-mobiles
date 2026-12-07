@@ -1,6 +1,7 @@
 # GullyMobiles: first staging deployment
 
-Prepared December 7, 2026. **Nothing has been pushed or deployed.** This
+Prepared December 7, 2026; repository checks updated December 8, 2026.
+**No hosted deployment has been made or verified.** This
 walkthrough uses the existing Render backend recipe and a repository-root
 Vercel static build. Hosting does not resolve Gemini 503s, create real
 checkout, or supply authentication and account-wide spending controls.
@@ -8,16 +9,15 @@ checkout, or supply authentication and account-wide spending controls.
 ## Current repository connection — December 8, 2026
 
 The local `origin` is now `https://github.com/ysahil530/gully-mobiles.git`.
-No files were uploaded during the connection step. Reviewed application
-changes have now been staged for a local source commit; no push has occurred.
-The user has confirmed that the repository is private. GitHub CLI
-authentication is still unavailable: the noninteractive remote check could not
-obtain a username, and the installed Git Credential Manager lists no saved
-GitHub account. Browser verification alone has not established Git access from
-this environment. An unauthenticated metadata request returned 404.
+The user has confirmed that the repository is private. Git authentication now
+works: after the user signed in as `ysahil530`, the authenticated remote branch
+check succeeded with exit code zero and no branches. The remote was empty at
+this check. Reviewed application changes were committed locally as `8eefdcc`
+on `master`; no new raw reports, private `.env` or local Chroma files were
+included. Previously tracked reports remain in earlier Git history.
 
-Run the following in your own regular Git Bash terminal to sign in through
-the installed Git Credential Manager:
+If authentication needs to be restored later, run the following in your own
+regular Git Bash terminal through the installed Git Credential Manager:
 
 ```bash
 cd ~/Desktop/RAG-Store/GullyMobiles
@@ -61,10 +61,15 @@ already in previous commits remain in history; selective staging does not
 remove them. New raw report folders are not included by the commands above.
 Confirm rights to the supplied images before publishing.
 
-After review, commit the intended changes locally. Authenticate and verify
-the configured remote before pushing. Do not copy a token into a remote
-URL. The remote's branch contents and default branch still need to be checked;
-the local branch is currently `master`.
+The reviewed application changes are already committed locally as `8eefdcc`.
+For future changes, review and commit only intended files. Authenticate and
+verify the configured remote before pushing. Do not copy a token into a remote
+URL. The first authenticated remote branch check returned no branches; the
+local branch is `master`. Use a normal push, never a force-push:
+
+```bash
+git push -u origin master
+```
 
 ## 2. Create the backend service
 

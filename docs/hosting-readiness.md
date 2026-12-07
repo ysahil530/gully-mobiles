@@ -33,12 +33,14 @@ not a functioning merchant or payment system.
 - Subsequent hosting preparation passed 200 backend tests, backend checks
   and the new repository-root frontend build. It did not rerun live-model or
   hosted integration checks. See `reports/hosting-preparation/checks.json`.
-- The working tree has many modified and untracked project files. On
-  December 8, 2026, `origin` was configured for the repository supplied by the
-  user, who has confirmed private visibility. Git authentication is still
-  unavailable to this environment; no project files were pushed. Confirm all
-  intended source, images, `data/`,
-  prompts and lockfiles are included before publishing; never commit `.env`.
+- On December 8, 2026, `origin` was configured for the repository supplied by
+  the user, who has confirmed private visibility. Git authentication now
+  works, and the authenticated remote branch check succeeded with no
+  branches. Reviewed source, images, `data/`, prompts and lockfiles were
+  committed locally as `8eefdcc` on `master`. New raw reports, private `.env`
+  and local Chroma files were excluded. Previously tracked reports remain
+  in Git history; local report changes remain uncommitted. A source commit
+  and a successful Git connection do not establish hosted readiness.
 - Git ignores the local `.env` and Chroma directory. This is not a scan of
   earlier Git history or a guarantee no secrets exist elsewhere.
 
